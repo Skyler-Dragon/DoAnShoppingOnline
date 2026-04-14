@@ -1,0 +1,17 @@
+D:\Duphong\Shoppingonline\server\utils\PdfUtil.js:165
+const PdfUtil = {
+      ^
+
+SyntaxError: Identifier 'PdfUtil' has already been declared
+    at wrapSafe (node:internal/modules/cjs/loader:1734:18)
+    at Module._compile (node:internal/modules/cjs/loader:1777:20)
+    at Object..js (node:internal/modules/cjs/loader:1934:10)
+    at Module.load (node:internal/modules/cjs/loader:1524:32)
+    at Module._load (node:internal/modules/cjs/loader:1326:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:328:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:245:24)
+    at Module.require (node:internal/modules/cjs/loader:1547:12)
+    at require (node:internal/modules/helpers:152:16)
+    at Object.<anonymous> (D:\Duphong\Shoppingonline\server\api\admin.js:7:17)
+
+Node.js v25.4.0

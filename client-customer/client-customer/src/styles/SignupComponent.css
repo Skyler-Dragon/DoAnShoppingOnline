@@ -1,0 +1,531 @@
+/* =======================
+   SIGNUP CONTAINER
+======================= */
+.signup-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: auto;
+  min-height: calc(100vh - 140px);
+  width: 100%;
+  padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Left Section - Info */
+.signup-info-section {
+  position: relative;
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  min-height: calc(100vh - 140px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  box-sizing: border-box;
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Form Section - Right Side */
+.signup-form-section {
+  position: relative;
+  right: 0;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  min-height: calc(100vh - 140px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  box-sizing: border-box;
+  background: rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.align-center {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 212, 212, 0.2);
+  border-radius: 20px;
+  padding: 50px 100px;
+  width: 95%;
+  max-width: 950px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  animation: fadeInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.align-center h2 {
+  color: #00d4d4;
+  font-size: 2rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 35px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 20px rgba(0, 212, 212, 0.5);
+  animation: slideDown 0.7s ease-out;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* =======================
+   SIGNUP FORM
+======================= */
+.align-center form {
+  width: 100%;
+}
+
+.align-center table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  padding: 0 10px;
+}
+
+.align-center table tr {
+  margin-bottom: 6px;
+}
+
+.align-center table td {
+  padding: 15px 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.align-center table td:first-child {
+  width: 120px;
+  text-align: right;
+  padding-right: 20px;
+  background: linear-gradient(90deg, rgba(0, 212, 212, 0.1), transparent);
+  border-radius: 8px 0 0 8px;
+}
+
+.align-center table td:last-child {
+  padding-left: 20px;
+  background: linear-gradient(90deg, transparent, rgba(255, 0, 255, 0.05));
+  border-radius: 0 8px 8px 0;
+}
+
+/* =======================
+   INPUT FIELDS
+======================= */
+.align-center input[type="text"],
+.align-center input[type="password"],
+.align-center input[type="tel"],
+.align-center input[type="email"] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid rgba(0, 212, 212, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #333;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.align-center input[type="text"]::placeholder,
+.align-center input[type="password"]::placeholder,
+.align-center input[type="tel"]::placeholder,
+.align-center input[type="email"]::placeholder {
+  color: #aaa;
+}
+
+.align-center input[type="text"]:focus,
+.align-center input[type="password"]:focus,
+.align-center input[type="tel"]:focus,
+.align-center input[type="email"]:focus {
+  border-color: #00d4d4;
+  background: white;
+  box-shadow: 0 8px 30px rgba(0, 212, 212, 0.3), inset 0 0 8px rgba(0, 212, 212, 0.1);
+  transform: translateY(-2px);
+}
+
+/* =======================
+   SUBMIT BUTTON
+======================= */
+.align-center input[type="submit"] {
+  width: 80%;
+  max-width: 400px;
+  padding: 14px 20px;
+  margin-top: 15px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  background: linear-gradient(135deg, #00d4d4 0%, #667eea 50%, #ff00ff 100%);
+  background-size: 200% 200%;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 25px rgba(0, 212, 212, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.align-center input[type="submit"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s ease;
+  z-index: 1;
+}
+
+.align-center input[type="submit"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 212, 212, 0.4), 0 0 20px rgba(255, 0, 255, 0.3);
+  background-position: 200% center;
+}
+
+.align-center input[type="submit"]:hover::before {
+  left: 100%;
+}
+
+.align-center input[type="submit"]:active {
+  transform: translateY(-1px);
+}
+
+/* =======================
+   LEFT SECTION - INFO CONTENT
+======================= */
+.info-content {
+  animation: fadeInLeft 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.info-content h3 {
+  animation: slideDown 0.7s ease-out;
+}
+
+.info-content p {
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+/* =======================
+   CUSTOMERS LIST
+======================= */
+.customers-list {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(0, 212, 212, 0.2);
+  border-radius: 20px;
+  padding: 30px;
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.customer-slide-container {
+  width: 100%;
+  animation: slideInRight 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.customer-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  animation: slideInLeft 0.4s ease-out;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.customer-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 212, 212, 0.3);
+}
+
+.customer-card-header {
+  background: linear-gradient(135deg, #00d4d4 0%, #667eea 50%, #ff00ff 100%);
+  padding: 12px 15px;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.customer-card-header .customer-name {
+  color: white;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.customer-card-body {
+  padding: 15px;
+}
+
+.customer-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  font-size: 0.9rem;
+}
+
+.customer-info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  color: #333;
+  font-weight: 700;
+  color: #00d4d4;
+  min-width: 120px;
+}
+
+.info-value {
+  color: #555;
+  font-weight: 500;
+  word-break: break-word;
+  text-align: right;
+  flex: 1;
+  margin-left: 10px;
+}
+
+/* =======================
+   ANIMATIONS
+======================= */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+}
+
+/* =======================
+   RESPONSIVE DESIGN
+======================= */
+@media (max-width: 1024px) {
+  .signup-wrapper {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .signup-info-section {
+    width: 100%;
+    min-height: auto;
+    padding: 40px 20px;
+  }
+
+  .signup-form-section {
+    width: 100%;
+    min-height: auto;
+    padding: 40px 20px;
+  }
+
+  .align-center {
+    padding: 40px 30px;
+    max-width: 450px;
+  }
+
+  .align-center h2 {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+
+  .customers-list {
+    max-height: 500px;
+    padding: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .align-center {
+    padding: 40px 30px;
+    max-width: 350px;
+  }
+
+  .align-center h2 {
+    font-size: 1.6rem;
+  }
+
+  .align-center table td {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+  }
+
+  .align-center table td:first-child {
+    width: 100%;
+    text-align: left;
+    padding-right: 0;
+    padding-bottom: 5px;
+  }
+
+  .align-center table td:last-child {
+    padding-left: 0;
+  }
+
+  .align-center input[type="text"],
+  .align-center input[type="password"],
+  .align-center input[type="tel"],
+  .align-center input[type="email"] {
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .info-content h3 {
+    font-size: 1.5rem;
+  }
+
+  .info-content p {
+    font-size: 0.9rem;
+  }
+
+  .customers-list {
+    max-height: 400px;
+    padding: 20px;
+  }
+
+  .customer-info-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .info-value {
+    text-align: left;
+    margin-left: 0;
+    margin-top: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .signup-info-section {
+    padding: 20px 10px;
+  }
+
+  .signup-form-section {
+    padding: 20px 10px;
+  }
+
+  .align-center {
+    padding: 30px 20px;
+    max-width: 280px;
+  }
+
+  .align-center h2 {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+  }
+
+  .align-center table td {
+    padding: 8px 0;
+  }
+
+  .align-center input[type="submit"] {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+  }
+
+  .info-content h3 {
+    font-size: 1.3rem;
+  }
+
+  .info-content p {
+    font-size: 0.85rem;
+  }
+
+  .customers-list {
+    max-height: 350px;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .customer-card-body {
+    padding: 12px;
+  }
+
+  .customer-info-row {
+    padding: 8px 0;
+    font-size: 0.85rem;
+  }
+
+  .info-label {
+    min-width: 100px;
+  }
+}

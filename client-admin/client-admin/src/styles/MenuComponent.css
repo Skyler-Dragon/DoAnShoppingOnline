@@ -1,0 +1,405 @@
+/* Menu Component Styles - Sidebar Layout */
+
+/* Header Top */
+.header-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background-color: #1a1a1a;
+  border-bottom: 1px solid #000;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  z-index: 1001;
+  box-sizing: border-box;
+}
+
+/* Hamburger Button */
+.hamburger-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 10px;
+  flex-shrink: 0;
+}
+
+.hamburger-btn span {
+  width: 28px;
+  height: 3px;
+  background-color: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  display: block;
+}
+
+.hamburger-btn:hover span {
+  background-color: #ffcc00;
+}
+
+.hamburger-btn:active {
+  animation: buttonClick 0.2s ease;
+}
+
+@keyframes buttonClick {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Header Left */
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+/* Header Search */
+.header-search {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 0 1 auto;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.search-container { 
+  display: flex;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  background-color: #2a2a2a;
+  border: 1px solid #333;
+  border-radius: 24px;
+  padding: 0 8px;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.search-container:focus-within {
+  background-color: #3a3a3a;
+  border-color: #555;
+}
+
+.search-input {
+  flex: 1;
+  background-color: transparent;
+  border: none;
+  padding: 12px 10px;
+  font-size: 1rem;
+  color: #fff;
+  outline: none;
+  min-width: 50px;
+}
+
+.search-input::placeholder {
+  color: #999;
+}
+
+.search-btn,
+.voice-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0px 0px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  color: #999;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.search-btn:hover,
+.voice-btn:hover {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.search-btn:active,
+.voice-btn:active {
+  animation: buttonClick 0.2s ease;
+}
+
+/* Header User */
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 1rem;
+  color: #fff;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.header-user b {
+  color: #fff;
+  font-weight: 600;
+}
+
+.header-user a {
+  color: #ffcc00;
+  text-decoration: none;
+  margin-left: 5px;
+  font-weight: 600;
+  font-size: 1rem;
+  border: 1px solid #ffcc00;
+  padding: 8px 15px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.header-user a:hover {
+  color: #1a1a1a;
+  background-color: #ffcc00;
+  transform: scale(1.05);
+}
+
+.header-user a:active {
+  animation: clickPulse 0.4s ease;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 70px;
+  height: calc(100vh - 70px);
+  width: 250px;
+  background-color: #1a1a1a;
+  border-right: 1px solid #000;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.sidebar.closed {
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Backdrop Overlay */
+.backdrop {
+  position: fixed;
+  top: 70px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  cursor: pointer;
+}
+
+/* Menu List */
+.menu {
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.menu li {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  padding: 15px 25px;
+  display: block;
+  border-left: 4px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.menu a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-left-color: #ffcc00;
+  padding-left: 30px;
+}
+
+.menu a:active {
+  animation: clickPulse 0.4s ease;
+}
+
+@keyframes clickPulse {
+  0% {
+    transform: scale(0.98);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+/* Main Content Offset */
+.float-clear {
+  display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .header-search {
+    flex: 0 1 250px;
+    max-width: 350px;
+  }
+
+  .search-input {
+    font-size: 0.95rem;
+    padding: 10px 8px;
+    min-width: 150px;
+  }
+
+  .search-btn,
+  .voice-btn {
+    padding: 0px 0px;
+    font-size: 1rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-top {
+    height: 60px;
+    padding: 0 15px;
+    gap: 15px;
+  }
+
+  .sidebar {
+    top: 60px;
+    height: calc(100vh - 60px);
+    width: 220px;
+  }
+
+  .header-search {
+    flex: 0 1 200px;
+    max-width: 280px;
+  }
+
+  .search-input {
+    font-size: 0.9rem;
+    padding: 8px 6px;
+    min-width: 120px;
+  }
+
+  .search-btn,
+  .voice-btn {
+    padding: 0px 0px;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .header-user {
+    font-size: 0.85rem;
+  }
+
+  .header-user a {
+    padding: 5px 10px;
+    font-size: 0.85rem;
+  }
+
+  .menu a {
+    font-size: 0.95rem;
+    padding: 10px 15px;
+  }
+
+  .hamburger-btn span {
+    width: 24px;
+    height: 2.5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-top {
+    height: 55px;
+    padding: 0 10px;
+    gap: 10px;
+  }
+
+  .sidebar {
+    top: 55px;
+    height: calc(100vh - 55px);
+    width: 200px;
+  }
+
+  .header-search {
+    flex: 0 1 130px;
+    max-width: 150px;
+  }
+
+  .search-input {
+    font-size: 0.85rem;
+    padding: 6px 4px;
+    min-width: 80px;
+  }
+
+  .search-btn,
+  .voice-btn {
+    padding: 0px 0px;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .header-user {
+    font-size: 0.75rem;
+    gap: 3px;
+  }
+
+  .header-user a {
+    padding: 4px 8px;
+    font-size: 0.75rem;
+  }
+
+  .menu a {
+    font-size: 0.85rem;
+    padding: 10px 12px;
+  }
+
+  .hamburger-btn {
+    padding: 8px;
+    gap: 4px;
+  }
+
+  .hamburger-btn span {
+    width: 20px;
+    height: 2px;
+  }
+}

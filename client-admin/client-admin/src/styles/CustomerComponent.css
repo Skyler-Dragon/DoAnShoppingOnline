@@ -1,0 +1,474 @@
+/* Customer Component Styles */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Main Container - Vertical Layout */
+.customer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 30px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: auto;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Left Side - Customer List */
+.customer-left {
+  width: 100%;
+  max-width: 1400px;
+  background: linear-gradient(145deg, #fef3f2 0%, #fef9f7 100%);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(239, 68, 68, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.customer-left:hover {
+  box-shadow: 0 20px 50px rgba(239, 68, 68, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  transform: translateY(-2px);
+}
+
+/* Right Side - Order List & Detail */
+.customer-right {
+  width: 100%;
+  max-width: 1400px;
+  background: linear-gradient(145deg, #f0f4ff 0%, #f5f0ff 100%);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(102, 126, 234, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-height: auto;
+  overflow-y: visible;
+  overflow-x: auto;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+  box-sizing: border-box;
+}
+
+.customer-right:hover {
+  box-shadow: 0 20px 50px rgba(102, 126, 234, 0.2), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  transform: translateY(-2px);
+}
+
+.customer-right::-webkit-scrollbar {
+  width: 6px;
+}
+
+.customer-right::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.customer-right::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+}
+
+.customer-right::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5568d3 0%, #6a3f8f 100%);
+}
+
+.customer-title {
+  margin-top: 0;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  border-bottom: 2px solid #e5e7eb;
+  text-align: left;
+  letter-spacing: 1px;
+}
+
+.section-title {
+  margin-top: 0;
+  margin-bottom: 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #3a3a3a;
+  text-align: left;
+  border-bottom: 2px solid #e5e7eb;
+  padding-bottom: 8px;
+}
+
+/* Table Styles */
+table.datatable {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.1);
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.customer-left table.datatable {
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.1);
+}
+
+.customer-left table.datatable thead tr.datatable {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.customer-right table.datatable {
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+}
+
+.customer-right table.datatable thead tr.datatable {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #000 !important;
+}
+
+.customer-left table.datatable thead tr.datatable {
+  color: #000 !important;
+}
+
+.customer-right table.datatable thead tr.datatable {
+  color: #000 !important;
+}
+
+table.datatable th {
+  color: #000 !important;
+  padding: 18px 20px;
+  text-align: left;
+  border: none;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: white;
+  position: relative;
+}
+
+table.datatable td {
+  padding: 18px 20px;
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.95rem;
+  color: #000 !important;
+  transition: all 0.3s ease;
+}
+
+table.datatable td.cell-price,
+table.datatable td.cell-amount {
+  font-weight: 700;
+  text-align: right;
+}
+
+.customer-left table.datatable td.cell-price,
+.customer-left table.datatable td.cell-amount {
+  color: #ef4444;
+}
+
+.customer-right table.datatable td.cell-price,
+.customer-right table.datatable td.cell-amount {
+  color: #667eea;
+}
+
+table.datatable tbody tr.datatable {
+  transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+  cursor: pointer;
+  background-color: #f9fafb;
+  position: relative;
+}
+
+table.datatable tbody tr.datatable:nth-child(odd) {
+  background-color: #fafbfe;
+}
+
+table.datatable tbody tr.datatable:nth-child(even) {
+  background-color: #f5f7fa;
+}
+
+table.datatable tbody tr.datatable::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.customer-right table.datatable tbody tr.datatable::before {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+table.datatable tbody tr.datatable:hover {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.05) 0%, transparent 100%);
+  transform: translateX(4px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.15);
+}
+
+table.datatable tbody tr.datatable:hover::before {
+  transform: scaleY(1);
+}
+
+table.datatable tbody tr.datatable.row-selected {
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.1) 0%, rgba(102, 126, 234, 0.05) 100%);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 2px rgba(102, 126, 234, 0.2);
+}
+
+.customer-left table.datatable tbody tr.datatable.row-selected {
+  background: linear-gradient(90deg, rgba(239, 68, 68, 0.15) 0%, rgba(239, 68, 68, 0.05) 100%);
+}
+
+.customer-left table.datatable tbody tr.datatable.row-selected::before {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  transform: scaleY(1);
+}
+
+.customer-right table.datatable tbody tr.datatable.row-selected {
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.15) 0%, rgba(102, 126, 234, 0.05) 100%);
+}
+
+.customer-right table.datatable tbody tr.datatable.row-selected::before {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transform: scaleY(1);
+}
+
+table.datatable tbody tr.datatable:last-child td {
+  border-bottom: none;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-pending {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: white;
+}
+
+.status-approved {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.status-canceled {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+/* Action Links */
+.link {
+  display: inline-block;
+  padding: 4px 10px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.link:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Customer Info Bar */
+.customer-info-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 14px 20px;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+}
+
+.customer-info-bar .label {
+  font-size: 0.85rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 700;
+}
+
+.customer-info-bar .customer-name {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* Sections */
+.order-list-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 0 0 auto;
+  max-height: none;
+  width: 100%;
+  min-width: 0;
+  overflow-y: visible;
+}
+
+.order-detail-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 0 0 auto;
+  max-height: none;
+  width: 100%;
+  min-width: 0;
+  overflow-y: visible;
+}
+
+.empty-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  color: #999;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Order Info */
+.order-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 2px solid #e5e7eb;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: linear-gradient(145deg, #f9fafb 0%, #f5f7fa 100%);
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.info-item label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #999;
+}
+
+.info-item span {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  word-break: break-all;
+}
+
+.info-item span.amount {
+  font-size: 1.1rem;
+  color: #667eea;
+  font-weight: 700;
+}
+
+/* Orders Table */
+.orders-table {
+  font-size: 0.9rem !important;
+  flex: 1;
+  overflow-y: auto;
+  width: 100%;
+  table-layout: auto;
+}
+
+.orders-table th {
+  padding: 12px 10px !important;
+  font-size: 0.85rem !important;
+}
+
+.orders-table td {
+  padding: 10px !important;
+  font-size: 0.9rem !important;
+}
+
+/* Items Table */
+.items-table {
+  font-size: 0.9rem !important;
+  width: 100%;
+  table-layout: auto;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.items-table th {
+  padding: 12px 10px !important;
+  font-size: 0.85rem !important;
+}
+
+.items-table td {
+  padding: 10px !important;
+  font-size: 0.9rem !important;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .customer-container {
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .customer-left {
+    flex: 0 0 100%;
+    padding: 20px;
+  }
+
+  .customer-right {
+    flex: 0 0 100%;
+    max-height: none;
+    padding: 20px;
+  }
+
+  .order-info {
+    grid-template-columns: 1fr;
+  }
+
+  table.datatable th {
+    padding: 12px 10px !important;
+    font-size: 0.85rem !important;
+  }
+
+  table.datatable td {
+    padding: 10px 8px !important;
+    font-size: 0.85rem !important;
+  }
+}
